@@ -2,6 +2,8 @@ package org.knightlang.value;
 
 import org.knightlang.exception.RunException;
 
+import java.lang.StringBuilder;
+
 public final class Text extends Idempotent {
 	private final String text;
 
@@ -11,32 +13,53 @@ public final class Text extends Idempotent {
 
 	@Override
 	public void dump() {
-		System.out.printf("String(%s)", toString());
+		System.out.print('"');
+		for (int i = 0; i < text.length(); i++) {
+			char c = text.charAt(i);
+
+			switch (c) {
+			case '\n': System.out.print("\\n"); break;
+			case '\r': System.out.print("\\r"); break;
+			case '\t': System.out.print("\\t"); break;
+
+			case '\\':
+			case '\"':
+				System.out.print('\\');
+				// fallthrough
+			default:
+				System.out.print(c);
+			}
+		}
+
+		System.out.print('"');
 	}
 
 	@Override
 	public long toLong() {
-		String txt = text;
+		int beginIndex = 0;
 
-		while (!txt.isEmpty() && Character.isWhitespace(txt.charAt(0)))
-			txt = txt.substring(1);
-		
-		if (txt.isEmpty())
-			return 0;
-
-		boolean isNegative = txt.charAt(0) == '-';
-
-		if (isNegative || txt.charAt(0) == '+')
-			txt = txt.substring(1);
-		
-		long result = 0;
-
-		while (!txt.isEmpty() && Character.isDigit(txt.charAt(0))) {
-			result = result * 10 + txt.charAt(0) - '0';
-			txt = txt.substring(1);
+		// Find the first non-whitespace beginIndex.
+		while (beginIndex < text.length() && Character.isWhitespace(text.charAt(beginIndex))) {
+			beginIndex++;
 		}
 
-		return result * (isNegative ? -1 : 1);
+		// End index starts at the beginning index, then we work onward from there
+		int endIndex = beginIndex;
+
+		// Allow for a leading `-` or `+`
+		if (text.charAt(beginIndex) == '-' || text.charAt(beginIndex) == '+') {
+			endIndex++;
+		}
+
+		// Find as many digits as we can.
+		boolean digitFound = false;
+		while (Character.isDigit(text.charAt(endIndex))) {
+			digitFound = true;
+			endIndex++;
+		}
+
+		// If the start and end are equal, then
+		return !digitFound ? 0 : Long.parseLong(text.substring(beginIndex, endIndex));
 	}
 
 	@Override
@@ -60,13 +83,13 @@ public final class Text extends Idempotent {
 	}
 
 	@Override
-	public Value add(Value rhs) {
-		return new Text(text + rhs.toString());
+	public Text add(Value rhs) {
+		return new Text(text + rhs);
 	}
 
 	@Override
-	public Value multiply(Value rhs) {
-		String ret = "";
+	public Text multiply(Value rhs) {
+		StringBuilder stringBuilder = new StringBuilder();
 		long amnt = rhs.toLong();
 
 		if (amnt < 0) {
@@ -74,9 +97,9 @@ public final class Text extends Idempotent {
 		}
 
 		while (amnt-- != 0) {
-			ret += text;
+			stringBuilder.append(this);
 		}
 
-		return new Text(ret);
+		return new Text(stringBuilder.toString());
 	}
 }

@@ -9,7 +9,7 @@ public final class Bool extends Idempotent {
 
 	@Override
 	public void dump() {
-		System.out.printf("Boolean(%s)", toString());
+		System.out.print(this);
 	}
 
 	@Override

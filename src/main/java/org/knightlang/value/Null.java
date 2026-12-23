@@ -3,7 +3,7 @@ package org.knightlang.value;
 public final class Null extends Idempotent {
 	@Override
 	public void dump() {
-		System.out.print("Null()");
+		System.out.print("null");
 	}
 
 	@Override
@@ -13,7 +13,7 @@ public final class Null extends Idempotent {
 
 	@Override
 	public String toString() {
-		return "null";
+		return "";
 	}
 
 	@Override
