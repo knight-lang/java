@@ -34,7 +34,7 @@ public class Knight {
 				// fallthrough.
 
 			case ' ': case '\t': case '\f': case '\r': case '\n':
-			case ':': case  '(': case  ')': case  '[': case  ']': case '{': case '}':
+			case ':': case  '(': case  ')':
 				return parse(stream); // simply ignore that character.
 
 			case '0': case '1': case '2': case '3': case '4':

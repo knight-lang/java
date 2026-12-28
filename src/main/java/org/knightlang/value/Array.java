@@ -130,8 +130,7 @@ public final class Array
 
 	@Override
 	public Array get(int start, int length) throws RunException {
-		return null;
-		// return new Text(data.substring(start, start + length));
+		return new Array(data.subList(start, start + length));
 	}
 
 	@Override

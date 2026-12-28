@@ -116,7 +116,12 @@ public class KnFunction implements Function {
 		});
 
 		register(new KnFunction('!', 1, (Value[] args) -> new Bool(!args[0].toBoolean())));
-		register1('L', (arg) -> new Number(((Indexable) arg.run()).length()));
+		register1('L', (arg) -> {
+			int num = 0;
+			for (Value _ : arg.run())
+				num++;
+			return new Number(num);
+		});
 
 		register(new KnFunction('D', 1, (Value[] args) -> {
 			Value arg = args[0].run();
