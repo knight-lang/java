@@ -4,6 +4,7 @@ import org.knightlang.exception.RunException;
 import org.knightlang.functions.Addable;
 import org.knightlang.functions.Multipliable;
 import org.knightlang.functions.Exponentable;
+import org.knightlang.functions.Indexable;
 
 import java.lang.Iterable;
 import java.lang.StringBuilder;
@@ -15,7 +16,10 @@ import java.util.Iterator;
 /**
  * The list class in knight is 
  **/
-public final class Array extends Literal<List<Value>> implements Addable, Multipliable, Exponentable {
+public final class Array
+	extends Literal<List<Value>>
+	implements Addable, Multipliable, Exponentable, Indexable
+{
 	public Array(List<Value> list) {
 		super(list);
 	}
@@ -43,10 +47,11 @@ public final class Array extends Literal<List<Value>> implements Addable, Multip
 
 	@Override
 	public long toLong() {
-		return size();
+		return length();
 	}
 
-	public int size() {
+	@Override
+	public int length() {
 		return data.size();
 	}
 
@@ -73,7 +78,7 @@ public final class Array extends Literal<List<Value>> implements Addable, Multip
 
 	@Override
 	public boolean toBoolean() {
-		return size() != 0;
+		return length() != 0;
 	}
 
 	@Override
@@ -130,13 +135,7 @@ public final class Array extends Literal<List<Value>> implements Addable, Multip
 	}
 
 	@Override
-	public Array set(int start, int length, Value replacement) {
-		return null;
-		// String replacementString = replacement.toString();
-
-		// String prefix = data.substring(0, start);
-		// String suffix = start + length > data.length() ? "" : data.substring(start + length);
-
-		// return new List(prefix + replacementString + suffix);
+	public Value head() {
+		return data.get(0);
 	}
 }

@@ -3,7 +3,13 @@ package org.knightlang.value;
 import java.util.Iterator;
 import java.util.Collections;
 
+/**
+ * The {@code Bool} class represents the {@code TRUE} and {@code FALSE} values within Knight.
+ **/
 public final class Bool extends Literal<Boolean> {
+	/**
+	 * Creates a new {@code Bool} from the given boolean.
+	 **/
 	public Bool(boolean bool) {
 		super(bool);
 	}

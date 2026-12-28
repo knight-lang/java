@@ -17,6 +17,7 @@ import org.knightlang.value.Array;
 import org.knightlang.value.Number;
 import org.knightlang.value.Variable;
 import org.knightlang.exception.RunException;
+import org.knightlang.functions.*;
 
 public class KnFunction implements Function {
 	private static final Map<Character, KnFunction> FUNCTIONS = new HashMap<>();
@@ -115,7 +116,7 @@ public class KnFunction implements Function {
 		});
 
 		register(new KnFunction('!', 1, (Value[] args) -> new Bool(!args[0].toBoolean())));
-		register(new KnFunction('L', 1, (Value[] args) -> new Number(args[0].toString().length())));
+		register1('L', (arg) -> new Number(((Indexable) arg.run()).length()));
 
 		register(new KnFunction('D', 1, (Value[] args) -> {
 			Value arg = args[0].run();
@@ -123,11 +124,8 @@ public class KnFunction implements Function {
 			return arg;
 		}));
 
-		register1('[', value -> {
-			Value first = value.run().get(0, 1);
-			return first instanceof Array ? first.iterator().next() : first;
-		});
-		register1(']', value -> value.run().get(1, -1));
+		register1('[', value -> ((Indexable) value.run()).head());
+		register1(']', value -> ((Indexable) value.run()).tail());
 
 		register1(',', value -> new Array(value.run()));
 		register1('~', value -> new Number(-value.toLong()));
@@ -158,32 +156,32 @@ public class KnFunction implements Function {
 
 		register1('+', (lhs, rhs) -> {
 			Value lhsRan = lhs.run();
-			return ((org.knightlang.functions.Addable) lhsRan).add(rhs.run());
+			return ((Addable) lhsRan).add(rhs.run());
 		});
 
 		register1('-', (lhs, rhs) -> {
 			Value lhsRan = lhs.run();
-			return ((org.knightlang.functions.Subtractable) lhsRan).subtract(rhs.run());
+			return ((Subtractable) lhsRan).subtract(rhs.run());
 		});
 
 		register1('*', (lhs, rhs) -> {
 			Value lhsRan = lhs.run();
-			return ((org.knightlang.functions.Multipliable) lhsRan).multiply(rhs.run());
+			return ((Multipliable) lhsRan).multiply(rhs.run());
 		});
 
 		register1('/', (lhs, rhs) -> {
 			Value lhsRan = lhs.run();
-			return ((org.knightlang.functions.Divisible) lhsRan).divide(rhs.run());
+			return ((Divisible) lhsRan).divide(rhs.run());
 		});
 
 		register1('%', (lhs, rhs) -> {
 			Value lhsRan = lhs.run();
-			return ((org.knightlang.functions.Remainderable) lhsRan).remainder(rhs.run());
+			return ((Remainderable) lhsRan).remainder(rhs.run());
 		});
 
 		register1('^', (lhs, rhs) -> {
 			Value lhsRan = lhs.run();
-			return ((org.knightlang.functions.Exponentable) lhsRan).exponentiate(rhs.run());
+			return ((Exponentable) lhsRan).exponentiate(rhs.run());
 		});
 
 		register(new KnFunction('?', 2, (Value[] args) -> new Bool(args[0].run().equals(args[1].run()))));
@@ -226,12 +224,19 @@ public class KnFunction implements Function {
 		}));
 
 		register(new KnFunction('G', 3, (Value[] args) -> {
-			return args[0].run().get((int) args[1].toLong(), (int) args[2].toLong());
+			return ((Indexable) args[0].run()).get(
+				(int) args[1].toLong(),
+				(int) args[2].toLong()
+			);
 		}));
 
 		// arity four
 		register(new KnFunction('S', 4, (Value[] args) -> {
-			return args[0].run().set((int) args[1].toLong(), (int) args[2].toLong(), args[3].run());
+			return ((Indexable) args[0].run()).set(
+				(int) args[1].toLong(),
+				(int) args[2].toLong(),
+				args[3].run()
+			);
 		}));
 	}
 }

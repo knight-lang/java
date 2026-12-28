@@ -3,11 +3,12 @@ package org.knightlang.value;
 import org.knightlang.exception.RunException;
 import org.knightlang.functions.Addable;
 import org.knightlang.functions.Multipliable;
+import org.knightlang.functions.Indexable;
 
 import java.util.Iterator;
 import java.lang.StringBuilder;
 
-public final class Text extends Literal<String> implements Addable, Multipliable {
+public final class Text extends Literal<String> implements Addable, Multipliable, Indexable {
 	public Text(String text) {
 		super(text);
 	}
@@ -83,6 +84,11 @@ public final class Text extends Literal<String> implements Addable, Multipliable
 	}
 
 	@Override
+	public int length() {
+		return data.length();
+	}
+
+	@Override
 	public Iterator<Value> iterator() {
 		return data.codePoints()
 			.<Value>mapToObj(c -> new Text(c))
@@ -125,6 +131,11 @@ public final class Text extends Literal<String> implements Addable, Multipliable
 		// if (length == -1)
 		// 	return new Text(dataa.substring(start, ))
 		return new Text(data.substring(start, start + length));
+	}
+
+	@Override
+	public Text head() {
+		return new Text(data.substring(0, 1));
 	}
 
 	@Override
