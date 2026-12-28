@@ -54,6 +54,14 @@ public class KnFunction implements Function {
 		FUNCTIONS.put(func.name, func);
 	}
 
+	public static void register1(char name, java.util.function.Function<Value, Value> func) {
+		FUNCTIONS.put(name, new KnFunction(name, 1, (args) -> func.apply(args[0])));
+	}
+
+	public static void register1(char name, java.util.function.BiFunction<Value, Value, Value> func) {
+		FUNCTIONS.put(name, new KnFunction(name, 2, (args) -> func.apply(args[0], args[1])));
+	}
+
 	public static void register(char name, int arity, java.util.function.Function<Value[], Value> func) {
 		FUNCTIONS.put(name, new KnFunction(name, arity, func));
 	}
@@ -70,8 +78,8 @@ public class KnFunction implements Function {
 
 		// arity one
 		register(new KnFunction('E', 1, (Value[] args) -> Knight.run(args[0].toString())));
-		register('B', 1, (Value[] args) -> args[0]);
-		register('C', 1, (Value[] args) -> args[0].run().run());
+		register1('B', (block) -> block);
+		register1('C', (block) -> block.run().run());
 
 		register(new KnFunction('`', 1, (Value[] args) -> {
 			Runtime rt = Runtime.getRuntime();
@@ -129,12 +137,12 @@ public class KnFunction implements Function {
 			return new Null();
 		}));
 
-		register(new KnFunction('+', 2, (Value[] args) -> args[0].add(args[1])));
-		register(new KnFunction('-', 2, (Value[] args) -> args[0].subtract(args[1])));
-		register(new KnFunction('*', 2, (Value[] args) -> args[0].multiply(args[1])));
-		register(new KnFunction('/', 2, (Value[] args) -> args[0].divide(args[1])));
-		register(new KnFunction('%', 2, (Value[] args) -> args[0].modulo(args[1])));
-		register(new KnFunction('^', 2, (Value[] args) -> args[0].exponentiate(args[1])));
+		register1('+', Value::add);
+		register1('-', Value::subtract);
+		register1('*', Value::multiply);
+		register1('/', Value::divide);
+		register1('%', Value::modulo);
+		register1('^', Value::exponentiate);
 		register(new KnFunction('?', 2, (Value[] args) -> new Bool(args[0].run().equals(args[1].run()))));
 
 		register(new KnFunction('<', 2, (Value[] args) -> new Bool(args[0].compareTo(args[1]) < 0)));
