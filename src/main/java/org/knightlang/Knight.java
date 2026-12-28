@@ -5,8 +5,9 @@ import org.knightlang.value.Number;
 import org.knightlang.value.Null;
 import org.knightlang.value.Bool;
 import org.knightlang.value.Text;
-import org.knightlang.value.Func;
+import org.knightlang.value.FunctionCall;
 import org.knightlang.function.KnFunction;
+import org.knightlang.function.Function;
 import org.knightlang.value.Variable;
 
 import java.nio.charset.StandardCharsets;
@@ -97,7 +98,7 @@ public class Knight {
 				return new Text(string);
 
 			default:
-				KnFunction func = KnFunction.fetch(c);
+				Function func = KnFunction.fetch(c);
 
 				if (func == null) {
 					throw new ParseException("Unknown token start '" + c + "'");
@@ -118,11 +119,11 @@ public class Knight {
 					args[i] = parse(stream);
 
 					if (args[i] == null) {
-						throw new ParseException("Couldn't parse argument " + i + " for function " + func.getName());
+						throw new ParseException("Couldn't parse argument " + i + " for function " + func);
 					}
 				}
 
-				return new Func(args, func);
+				return new FunctionCall(func, args);
 		}
 	}
 

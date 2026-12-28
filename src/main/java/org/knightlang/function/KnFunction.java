@@ -17,7 +17,7 @@ import org.knightlang.value.Number;
 import org.knightlang.value.Variable;
 import org.knightlang.exception.RunException;
 
-public class KnFunction {
+public class KnFunction implements Function {
 	private static final Map<Character, KnFunction> FUNCTIONS = new HashMap<>();
 
 	private char name;
@@ -30,16 +30,20 @@ public class KnFunction {
 		this.func = func;
 	}
 
+	@Override
 	public int getArity() {
 		return arity;
 	}
 
-	public java.util.function.Function<Value[], Value> getFunc() {
-		return func;
+	@Override
+	public Value execute(Value... args) {
+		assert args.length == arity;
+		return func.apply(args);
 	}
 
-	public char getName() {
-		return name;
+	@Override
+	public String toString() {
+		return name + "";
 	}
 
 	public static KnFunction fetch(char name) {
