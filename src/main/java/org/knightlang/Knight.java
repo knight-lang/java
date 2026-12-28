@@ -5,6 +5,7 @@ import org.knightlang.value.Number;
 import org.knightlang.value.Null;
 import org.knightlang.value.Bool;
 import org.knightlang.value.Text;
+import org.knightlang.value.Array;
 import org.knightlang.value.FunctionCall;
 import org.knightlang.function.KnFunction;
 import org.knightlang.function.Function;
@@ -68,6 +69,9 @@ public class Knight {
 				}
 
 				return Variable.fetch(ident);
+
+			case '@':
+				return new Array();
 
 			case 'T':
 			case 'F':
