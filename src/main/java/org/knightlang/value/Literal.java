@@ -10,6 +10,10 @@ public abstract class Literal<T> implements Value {
 		this.data = data;
 	}
 
+	public T getData() {
+		return data;
+	}
+
 	@Override
 	public Value run() {
 		return this;
