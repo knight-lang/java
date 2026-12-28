@@ -13,6 +13,7 @@ import org.knightlang.value.Value;
 import org.knightlang.value.Text;
 import org.knightlang.value.Bool;
 import org.knightlang.value.Null;
+import org.knightlang.value.Array;
 import org.knightlang.value.Number;
 import org.knightlang.value.Variable;
 import org.knightlang.exception.RunException;
@@ -121,6 +122,9 @@ public class KnFunction implements Function {
 			arg.dump();
 			return arg;
 		}));
+
+		register1(',', value -> new Array(value.run()));
+		register1('~', value -> new Number(-value.toLong()));
 
 		register(new KnFunction('O', 1, (Value[] args) -> {
 			String str = args[0].toString();
