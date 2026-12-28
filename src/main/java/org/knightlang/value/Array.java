@@ -12,15 +12,13 @@ import java.util.Iterator;
 /**
  * The list class in knight is 
  **/
-public final class Array extends Idempotent implements Iterable<Value> {
-	private final List<Value> elements;
-
+public final class Array extends Literal<List<Value>> {
 	public Array(List<Value> list) {
-		elements = list;
+		super(list);
 	}
 
 	public Array(Value... array) {
-		elements = Arrays.asList(array);
+		super(Arrays.asList(array));
 	}
 
 	@Override
@@ -46,7 +44,7 @@ public final class Array extends Idempotent implements Iterable<Value> {
 	}
 
 	public int size() {
-		return elements.size();
+		return data.size();
 	}
 
 	@Override
@@ -77,7 +75,7 @@ public final class Array extends Idempotent implements Iterable<Value> {
 
 	@Override
 	public Iterator<Value> iterator() {
-		return elements.iterator();
+		return data.iterator();
 	}
 
 	@Override
@@ -86,13 +84,13 @@ public final class Array extends Idempotent implements Iterable<Value> {
 			return false;
 		}
 
-		return elements.equals(((Array) rhs).elements);
+		return data.equals(((Array) rhs).data);
 	}
 
 
 	@Override
 	public Array add(Value rhs) {
-		List<Value> list = new ArrayList<Value>(elements);
+		List<Value> list = new ArrayList<Value>(data);
 		for (Value v : rhs)
 			list.add(v);
 		return new Array(list);
@@ -106,10 +104,10 @@ public final class Array extends Idempotent implements Iterable<Value> {
 			throw new RunException("cannot multiply a list by a negative amount.");
 		}
 
-		List<Value> list = new ArrayList<Value>(elements.size() * amount);
+		List<Value> list = new ArrayList<Value>(data.size() * amount);
 
 		while (amount-- != 0) {
-			list.addAll(elements);
+			list.addAll(data);
 		}
 
 		return new Array(list);

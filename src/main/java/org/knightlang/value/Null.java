@@ -3,7 +3,15 @@ package org.knightlang.value;
 import java.util.Iterator;
 import java.util.Collections;
 
-public final class Null extends Idempotent {
+public final class Null extends Literal<Null.Unit> {
+	public static class Unit {
+		private static Unit INSTANCE = new Unit();
+	}
+
+	public Null() {
+		super(Unit.INSTANCE);
+	}
+
 	@Override
 	public void dump() {
 		System.out.print("null");

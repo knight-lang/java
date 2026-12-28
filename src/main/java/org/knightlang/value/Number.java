@@ -4,41 +4,39 @@ import java.util.Iterator;
 import java.util.Collections;
 import org.knightlang.exception.RunException;
 
-public final class Number extends Idempotent {
-	private final long number;
-
+public final class Number extends Literal<Long> {
 	public Number(long number) {
-		this.number = number;
+		super(number);
 	}
 
 	@Override
 	public void dump() {
-		System.out.print(number);
+		System.out.print(data);
 	}
 
 	@Override
 	public long toLong() {
-		return number;
+		return data;
 	}
 
 	@Override
 	public String toString() {
-		return "" + number;
+		return "" + data;
 	}
 
 	@Override
 	public boolean toBoolean() {
-		return number != 0;
+		return data != 0;
 	}
 
 	@Override
 	public Iterator<Value> iterator() {
-		if (number == 0) {
+		if (data == 0) {
 			return Collections.singletonList((Value) this).iterator();
 		}
 
 		Iterator<Value> iter = new Iterator<Value>() {
-			private long n = number;
+			private long n = data;
 
 			@Override
 			public boolean hasNext() {
@@ -62,17 +60,17 @@ public final class Number extends Idempotent {
 
 	@Override
 	public Number add(Value rhs) {
-		return new Number(number + rhs.toLong());
+		return new Number(data + rhs.toLong());
 	}
 
 	@Override
 	public Number subtract(Value rhs) {
-		return new Number(number - rhs.toLong());
+		return new Number(data - rhs.toLong());
 	}
 
 	@Override
 	public Number multiply(Value rhs) {
-		return new Number(number * rhs.toLong());
+		return new Number(data * rhs.toLong());
 	}
 
 	@Override
@@ -83,7 +81,7 @@ public final class Number extends Idempotent {
 			throw new RunException("cannot divide by zero");
 		}
 
-		return new Number(number / rnum);
+		return new Number(data / rnum);
 	}
 
 	@Override
@@ -94,7 +92,7 @@ public final class Number extends Idempotent {
 			throw new RunException("cannot modulo by zero");
 		}
 
-		return new Number(number % rnum);
+		return new Number(data % rnum);
 	}
 
 	@Override
@@ -102,7 +100,7 @@ public final class Number extends Idempotent {
 		long power = rhs.toLong();
 
 		if (power < 0) {
-			switch ((int) number) {
+			switch ((int) (long) data) {
 				case 1:
 					return new Number(1);
 				case -1:
@@ -117,7 +115,7 @@ public final class Number extends Idempotent {
 		long result = 1;
 
 		for (; power != 0; power--) {
-			result *= number;
+			result *= data;
 		}
 
 		return new Number(result);
@@ -125,11 +123,11 @@ public final class Number extends Idempotent {
 
 	@Override
 	public int compareTo(Value rhs) {
-		return Long.compare(number, rhs.toLong());
+		return Long.compare(data, rhs.toLong());
 	}
 
 	@Override
 	public boolean equals(Object rhs) {
-		return rhs instanceof Number && ((Number) rhs).number == number;
+		return rhs instanceof Number && ((Number) rhs).data == data;
 	}
 }

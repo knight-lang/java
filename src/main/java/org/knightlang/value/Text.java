@@ -5,19 +5,17 @@ import org.knightlang.exception.RunException;
 import java.util.Iterator;
 import java.lang.StringBuilder;
 
-public final class Text extends Idempotent {
-	private final String text;
-
+public final class Text extends Literal<String> {
 	public Text(String text) {
-		this.text = text;
+		super(text);
 	}
 
 	@Override
 	public void dump() {
 		System.out.print('"');
 
-		for (int i = 0; i < text.length(); i++) {
-			char c = text.charAt(i);
+		for (int i = 0; i < data.length(); i++) {
+			char c = data.charAt(i);
 
 			switch (c) {
 			case '\n': System.out.print("\\n"); break;
@@ -41,7 +39,7 @@ public final class Text extends Idempotent {
 		int beginIndex = 0;
 
 		// Find the first non-whitespace beginIndex.
-		while (beginIndex < text.length() && Character.isWhitespace(text.charAt(beginIndex))) {
+		while (beginIndex < data.length() && Character.isWhitespace(data.charAt(beginIndex))) {
 			beginIndex++;
 		}
 
@@ -49,51 +47,51 @@ public final class Text extends Idempotent {
 		int endIndex = beginIndex;
 
 		// Allow for a leading `-` or `+`
-		if (text.charAt(beginIndex) == '-' || text.charAt(beginIndex) == '+') {
+		if (data.charAt(beginIndex) == '-' || data.charAt(beginIndex) == '+') {
 			endIndex++;
 		}
 
 		// Find as many digits as we can.
 		boolean digitFound = false;
-		while (Character.isDigit(text.charAt(endIndex))) {
+		while (Character.isDigit(data.charAt(endIndex))) {
 			digitFound = true;
 			endIndex++;
 		}
 
 		// If the start and end are equal, then
-		return !digitFound ? 0 : Long.parseLong(text.substring(beginIndex, endIndex));
+		return !digitFound ? 0 : Long.parseLong(data.substring(beginIndex, endIndex));
 	}
 
 	@Override
 	public String toString() {
-		return text;
+		return data;
 	}
 
 	@Override
 	public boolean toBoolean() {
-		return !text.isEmpty();
+		return !data.isEmpty();
 	}
 
 	@Override
 	public Iterator<Value> iterator() {
-		return text.codePoints()
+		return data.codePoints()
 			.<Value>mapToObj(c -> new Text(new String(Character.toChars(c))))
 			.iterator();
 	}
 
 	@Override
 	public boolean equals(Object rhs) {
-		return rhs instanceof Text && text.equals(((Text) rhs).text);
+		return rhs instanceof Text && data.equals(((Text) rhs).data);
 	}
 
 	@Override
 	public int compareTo(Value rhs) {
-		return text.compareTo(rhs.toString());
+		return data.compareTo(rhs.toString());
 	}
 
 	@Override
 	public Text add(Value rhs) {
-		return new Text(text + rhs);
+		return new Text(data + rhs);
 	}
 
 	@Override

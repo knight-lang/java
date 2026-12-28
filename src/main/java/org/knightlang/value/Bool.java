@@ -3,11 +3,9 @@ package org.knightlang.value;
 import java.util.Iterator;
 import java.util.Collections;
 
-public final class Bool extends Idempotent {
-	private final boolean bool;
-
+public final class Bool extends Literal<Boolean> {
 	public Bool(boolean bool) {
-		this.bool = bool;
+		super(bool);
 	}
 
 	@Override
@@ -17,31 +15,31 @@ public final class Bool extends Idempotent {
 
 	@Override
 	public long toLong() {
-		return bool ? 1 : 0;
+		return data ? 1 : 0;
 	}
 
 	@Override
 	public String toString() {
-		return "" + bool;
+		return "" + data;
 	}
 
 	@Override
 	public boolean toBoolean() {
-		return bool;
+		return data;
 	}
 
 	@Override
 	public Iterator<Value> iterator() {
-		return bool ? Collections.singletonList((Value) this).iterator() : Collections.emptyIterator();
+		return data ? Collections.singletonList((Value) this).iterator() : Collections.emptyIterator();
 	}
 
 	@Override
 	public int compareTo(Value rhs) {
-		return (bool ? 1 : 0) - (rhs.toBoolean() ? 1 : 0);
+		return (data ? 1 : 0) - (rhs.toBoolean() ? 1 : 0);
 	}
 
 	@Override
 	public boolean equals(Object rhs) {
-		return rhs instanceof Bool && ((Bool) rhs).bool == bool;
+		return rhs instanceof Bool && ((Bool) rhs).data == data;
 	}
 }
