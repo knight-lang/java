@@ -5,7 +5,7 @@ import org.knightlang.value.Value;
 /**
  * Represents the ability to be used in the {@code ^} function.
  **/
-public interface Exponentiate {
+public interface Exponentable {
 	/**
 	 * Returns the result of {@code ^ this other}
 	 */

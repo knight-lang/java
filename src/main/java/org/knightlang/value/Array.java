@@ -1,6 +1,9 @@
 package org.knightlang.value;
 
 import org.knightlang.exception.RunException;
+import org.knightlang.functions.Addable;
+import org.knightlang.functions.Multipliable;
+import org.knightlang.functions.Exponentable;
 
 import java.lang.Iterable;
 import java.lang.StringBuilder;
@@ -12,7 +15,7 @@ import java.util.Iterator;
 /**
  * The list class in knight is 
  **/
-public final class Array extends Literal<List<Value>> {
+public final class Array extends Literal<List<Value>> implements Addable, Multipliable, Exponentable {
 	public Array(List<Value> list) {
 		super(list);
 	}

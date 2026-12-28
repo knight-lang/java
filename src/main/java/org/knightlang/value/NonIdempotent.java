@@ -24,36 +24,6 @@ public abstract class NonIdempotent implements Value {
 	}
 
 	@Override
-	public Value add(Value rhs) {
-		return run().add(rhs);
-	}
-
-	@Override
-	public Value subtract(Value rhs) {
-		return run().subtract(rhs);
-	}
-
-	@Override
-	public Value multiply(Value rhs) {
-		return run().multiply(rhs);
-	}
-
-	@Override
-	public Value divide(Value rhs) {
-		return run().divide(rhs);
-	}
-
-	@Override
-	public Value modulo(Value rhs) {
-		return run().modulo(rhs);
-	}
-
-	@Override
-	public Value exponentiate(Value rhs) {
-		return run().exponentiate(rhs);
-	}
-
-	@Override
 	public Value get(int start, int length) {
 		return run().get(start, length);
 	}

@@ -1,11 +1,13 @@
 package org.knightlang.value;
 
 import org.knightlang.exception.RunException;
+import org.knightlang.functions.Addable;
+import org.knightlang.functions.Multipliable;
 
 import java.util.Iterator;
 import java.lang.StringBuilder;
 
-public final class Text extends Literal<String> {
+public final class Text extends Literal<String> implements Addable, Multipliable {
 	public Text(String text) {
 		super(text);
 	}

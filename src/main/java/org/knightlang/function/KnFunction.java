@@ -156,12 +156,36 @@ public class KnFunction implements Function {
 			return new Null();
 		}));
 
-		register1('+', Value::add);
-		register1('-', Value::subtract);
-		register1('*', Value::multiply);
-		register1('/', Value::divide);
-		register1('%', Value::modulo);
-		register1('^', Value::exponentiate);
+		register1('+', (lhs, rhs) -> {
+			Value lhsRan = lhs.run();
+			return ((org.knightlang.functions.Addable) lhsRan).add(rhs.run());
+		});
+
+		register1('-', (lhs, rhs) -> {
+			Value lhsRan = lhs.run();
+			return ((org.knightlang.functions.Subtractable) lhsRan).subtract(rhs.run());
+		});
+
+		register1('*', (lhs, rhs) -> {
+			Value lhsRan = lhs.run();
+			return ((org.knightlang.functions.Multipliable) lhsRan).multiply(rhs.run());
+		});
+
+		register1('/', (lhs, rhs) -> {
+			Value lhsRan = lhs.run();
+			return ((org.knightlang.functions.Divisible) lhsRan).divide(rhs.run());
+		});
+
+		register1('%', (lhs, rhs) -> {
+			Value lhsRan = lhs.run();
+			return ((org.knightlang.functions.Remainderable) lhsRan).remainder(rhs.run());
+		});
+
+		register1('^', (lhs, rhs) -> {
+			Value lhsRan = lhs.run();
+			return ((org.knightlang.functions.Exponentable) lhsRan).exponentiate(rhs.run());
+		});
+
 		register(new KnFunction('?', 2, (Value[] args) -> new Bool(args[0].run().equals(args[1].run()))));
 
 		register(new KnFunction('<', 2, (Value[] args) -> new Bool(args[0].compareTo(args[1]) < 0)));

@@ -3,8 +3,16 @@ package org.knightlang.value;
 import java.util.Iterator;
 import java.util.Collections;
 import org.knightlang.exception.RunException;
+import org.knightlang.functions.Addable;
+import org.knightlang.functions.Subtractable;
+import org.knightlang.functions.Multipliable;
+import org.knightlang.functions.Divisible;
+import org.knightlang.functions.Remainderable;
+import org.knightlang.functions.Exponentable;
 
-public final class Number extends Literal<Long> {
+public final class Number extends Literal<Long> implements
+	Addable, Subtractable, Multipliable, Divisible, Remainderable, Exponentable
+ {
 	public Number(long number) {
 		super(number);
 	}
@@ -85,11 +93,11 @@ public final class Number extends Literal<Long> {
 	}
 
 	@Override
-	public Number modulo(Value rhs) {
+	public Number remainder(Value rhs) {
 		long rnum = rhs.toLong();
 
 		if (rnum == 0) {
-			throw new RunException("cannot modulo by zero");
+			throw new RunException("cannot remainder by zero");
 		}
 
 		return new Number(data % rnum);

@@ -5,9 +5,9 @@ import org.knightlang.value.Value;
 /**
  * Represents the ability to be used in the {@code %} function.
  **/
-public interface Modulo {
+public interface Remainderable {
 	/**
 	 * Returns the result of {@code % this other}
 	 */
-	public Value modulo(Value other);
+	public Value remainder(Value other);
 }
