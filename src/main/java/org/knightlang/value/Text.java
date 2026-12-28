@@ -10,6 +10,14 @@ public final class Text extends Literal<String> {
 		super(text);
 	}
 
+	public Text(char[] codepoints) {
+		super(new String(codepoints));
+	}
+
+	public Text(int codepoint) {
+		this(Character.toChars(codepoint));
+	}
+
 	@Override
 	public void dump() {
 		System.out.print('"');
@@ -53,7 +61,7 @@ public final class Text extends Literal<String> {
 
 		// Find as many digits as we can.
 		boolean digitFound = false;
-		while (Character.isDigit(data.charAt(endIndex))) {
+		while (endIndex < data.length() && Character.isDigit(data.charAt(endIndex))) {
 			digitFound = true;
 			endIndex++;
 		}
@@ -75,7 +83,7 @@ public final class Text extends Literal<String> {
 	@Override
 	public Iterator<Value> iterator() {
 		return data.codePoints()
-			.<Value>mapToObj(c -> new Text(new String(Character.toChars(c))))
+			.<Value>mapToObj(c -> new Text(c))
 			.iterator();
 	}
 

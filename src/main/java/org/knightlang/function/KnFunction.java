@@ -125,6 +125,15 @@ public class KnFunction implements Function {
 
 		register1(',', value -> new Array(value.run()));
 		register1('~', value -> new Number(-value.toLong()));
+		register1('A', value -> {
+			Value ran = value.run();
+
+			if (ran instanceof Text) {
+				return new Number(ran.toString().codePointAt(0));
+			} else {
+				return new Text((int) ran.toLong());
+			}
+		});
 
 		register(new KnFunction('O', 1, (Value[] args) -> {
 			String str = args[0].toString();
