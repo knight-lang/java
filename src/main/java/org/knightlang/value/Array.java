@@ -119,4 +119,21 @@ public final class Array extends Literal<List<Value>> {
 
 		return new Text(join(sep));
 	}
+
+	@Override
+	public Array get(int start, int length) throws RunException {
+		return null;
+		// return new Text(data.substring(start, start + length));
+	}
+
+	@Override
+	public Array set(int start, int length, Value replacement) {
+		return null;
+		// String replacementString = replacement.toString();
+
+		// String prefix = data.substring(0, start);
+		// String suffix = start + length > data.length() ? "" : data.substring(start + length);
+
+		// return new List(prefix + replacementString + suffix);
+	}
 }

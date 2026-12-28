@@ -117,4 +117,21 @@ public final class Text extends Literal<String> {
 
 		return new Text(stringBuilder.toString());
 	}
+
+	@Override
+	public Text get(int start, int length) throws RunException {
+		// if (length == -1)
+		// 	return new Text(dataa.substring(start, ))
+		return new Text(data.substring(start, start + length));
+	}
+
+	@Override
+	public Text set(int start, int length, Value replacement) {
+		String replacementString = replacement.toString();
+
+		String prefix = data.substring(0, start);
+		String suffix = start + length > data.length() ? "" : data.substring(start + length);
+
+		return new Text(prefix + replacementString + suffix);
+	}
 }

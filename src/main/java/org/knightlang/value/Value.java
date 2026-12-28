@@ -36,6 +36,14 @@ public interface Value extends Comparable<Value>, Iterable<Value> {
 		throw new UnsupportedOperationException("cannot exponentiate");
 	}
 
+	public default Value get(int start, int length) throws RunException {
+		throw new UnsupportedOperationException("cannot get");
+	}
+
+	public default Value set(int start, int length, Value replacement) throws RunException {
+		throw new UnsupportedOperationException("cannot set");
+	}
+
 	@Override
 	public default int compareTo(Value rhs) throws RunException {
 		throw new UnsupportedOperationException("cannot compare");

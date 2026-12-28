@@ -123,6 +123,12 @@ public class KnFunction implements Function {
 			return arg;
 		}));
 
+		register1('[', value -> {
+			Value first = value.run().get(0, 1);
+			return first instanceof Array ? first.iterator().next() : first;
+		});
+		register1(']', value -> value.run().get(1, -1));
+
 		register1(',', value -> new Array(value.run()));
 		register1('~', value -> new Number(-value.toLong()));
 		register1('A', value -> {
@@ -196,26 +202,12 @@ public class KnFunction implements Function {
 		}));
 
 		register(new KnFunction('G', 3, (Value[] args) -> {
-			String str = args[0].toString();
-			int start = (int) args[1].toLong();
-			int length = (int) args[2].toLong();
-
-			if (str.isEmpty()) return new Text("");
-			return new Text(str.substring(start, start + length));
+			return args[0].run().get((int) args[1].toLong(), (int) args[2].toLong());
 		}));
 
 		// arity four
 		register(new KnFunction('S', 4, (Value[] args) -> {
-			String str = args[0].toString();
-			int start = (int) args[1].toLong();
-			int length = (int) args[2].toLong();
-			String repl = args[3].toString();
-
-			String prefix = str.substring(0, start);
-			String suffix = start + length > str.length() ? "" : str.substring(start + length);
-
-			return new Text(prefix + repl + suffix);
-
+			return args[0].run().set((int) args[1].toLong(), (int) args[2].toLong(), args[3].run());
 		}));
 	}
 }

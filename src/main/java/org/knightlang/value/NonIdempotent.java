@@ -54,6 +54,16 @@ public abstract class NonIdempotent implements Value {
 	}
 
 	@Override
+	public Value get(int start, int length) {
+		return run().get(start, length);
+	}
+
+	@Override
+	public Value set(int start, int length, Value replacement) {
+		return run().set(start, length, replacement);
+	}
+
+	@Override
 	public int compareTo(Value rhs) {
 		return run().compareTo(rhs.run());
 	}
