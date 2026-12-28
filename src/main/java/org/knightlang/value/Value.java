@@ -1,8 +1,10 @@
 package org.knightlang.value;
 
 import org.knightlang.exception.RunException;
+import java.util.Iterator;
+import java.lang.Iterable;
 
-public interface Value extends Comparable<Value> {
+public interface Value extends Comparable<Value>, Iterable<Value> {
 	public Value run() throws RunException;
 	public void dump();
 
@@ -34,6 +36,7 @@ public interface Value extends Comparable<Value> {
 		throw new UnsupportedOperationException("cannot exponentiate");
 	}
 
+	@Override
 	public default int compareTo(Value rhs) throws RunException {
 		throw new UnsupportedOperationException("cannot compare");
 	}

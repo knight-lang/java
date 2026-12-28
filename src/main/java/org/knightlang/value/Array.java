@@ -1,5 +1,7 @@
 package org.knightlang.value;
 
+import org.knightlang.exception.RunException;
+
 import java.lang.Iterable;
 import java.lang.StringBuilder;
 import java.util.ArrayList;
@@ -57,7 +59,7 @@ public final class Array extends Idempotent implements Iterable<Value> {
 		boolean isFirst = true;
 
 		for (Value element : this) {
-			if (isFirst) {
+			if (!isFirst) {
 				stringBuilder.append(separator);
 			}
 
@@ -75,26 +77,7 @@ public final class Array extends Idempotent implements Iterable<Value> {
 
 	@Override
 	public Iterator<Value> iterator() {
-		return elements.iterator(); // new ListIterator(elements);
-	}
-
-	private static final class ListIterator implements Iterator<Value> {
-		private final Value[] elements;
-		private int index = 0;
-
-		ListIterator(Value[] elements) {
-			this.elements = elements;
-		}
-
-		@Override
-		public boolean hasNext() {
-			return index < elements.length;
-		}
-
-		@Override
-		public Value next() {
-			return elements[index++];
-		}
+		return elements.iterator();
 	}
 
 	@Override
@@ -109,9 +92,33 @@ public final class Array extends Idempotent implements Iterable<Value> {
 
 	@Override
 	public Array add(Value rhs) {
-		List<Value> list = new ArrayList(elements);
-		list.append(rhs.iterator());
+		List<Value> list = new ArrayList<Value>(elements);
+		for (Value v : rhs)
+			list.add(v);
 		return new Array(list);
 	}
 
+	@Override
+	public Array multiply(Value rhs) {
+		int amount = (int) rhs.toLong();
+
+		if (amount < 0) {
+			throw new RunException("cannot multiply a list by a negative amount.");
+		}
+
+		List<Value> list = new ArrayList<Value>(elements.size() * amount);
+
+		while (amount-- != 0) {
+			list.addAll(elements);
+		}
+
+		return new Array(list);
+	}
+
+	@Override
+	public Text exponentiate(Value rhs) {
+		String sep = rhs.toString();
+
+		return new Text(join(sep));
+	}
 }

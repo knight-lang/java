@@ -2,6 +2,7 @@ package org.knightlang.value;
 
 import org.knightlang.exception.RunException;
 
+import java.util.Iterator;
 import java.lang.StringBuilder;
 
 public final class Text extends Idempotent {
@@ -71,6 +72,13 @@ public final class Text extends Idempotent {
 	@Override
 	public boolean toBoolean() {
 		return !text.isEmpty();
+	}
+
+	@Override
+	public Iterator<Value> iterator() {
+		return text.codePoints()
+			.<Value>mapToObj(c -> new Text(new String(Character.toChars(c))))
+			.iterator();
 	}
 
 	@Override

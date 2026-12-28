@@ -1,5 +1,7 @@
 package org.knightlang.value;
 
+import java.util.Iterator;
+import java.util.Collections;
 import org.knightlang.exception.RunException;
 
 public final class Number extends Idempotent {
@@ -27,6 +29,35 @@ public final class Number extends Idempotent {
 	@Override
 	public boolean toBoolean() {
 		return number != 0;
+	}
+
+	@Override
+	public Iterator<Value> iterator() {
+		if (number == 0) {
+			return Collections.singletonList((Value) this).iterator();
+		}
+
+		Iterator<Value> iter = new Iterator<Value>() {
+			private long n = number;
+
+			@Override
+			public boolean hasNext() {
+				return n != 0;
+			}
+
+			@Override
+			public Value next() {
+				long ret = n % 10;
+				n /= 10;
+				return new Number(ret);
+			}
+		};
+
+		java.util.List<Value> items = new java.util.ArrayList<>();
+		iter.forEachRemaining(items::add);
+
+		Collections.reverse(items);
+		return items.iterator();
 	}
 
 	@Override

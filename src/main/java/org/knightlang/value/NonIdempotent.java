@@ -1,5 +1,5 @@
 package org.knightlang.value;
-
+import java.util.Iterator;
 import org.knightlang.exception.KnightException;
 
 public abstract class NonIdempotent implements Value {
@@ -16,6 +16,11 @@ public abstract class NonIdempotent implements Value {
 	@Override
 	public boolean toBoolean() throws KnightException {
 		return run().toBoolean();
+	}
+
+	@Override
+	public Iterator<Value> iterator() {
+		return run().iterator();
 	}
 
 	@Override

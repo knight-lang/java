@@ -1,5 +1,8 @@
 package org.knightlang.value;
 
+import java.util.Iterator;
+import java.util.Collections;
+
 public final class Null extends Idempotent {
 	@Override
 	public void dump() {
@@ -19,6 +22,11 @@ public final class Null extends Idempotent {
 	@Override
 	public boolean toBoolean() {
 		return false;
+	}
+
+	@Override
+	public Iterator<Value> iterator() {
+		return Collections.emptyIterator();
 	}
 
 	@Override
