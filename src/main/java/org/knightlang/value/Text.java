@@ -14,6 +14,7 @@ public final class Text extends Idempotent {
 	@Override
 	public void dump() {
 		System.out.print('"');
+
 		for (int i = 0; i < text.length(); i++) {
 			char c = text.charAt(i);
 

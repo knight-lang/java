@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.Random;
 import java.util.Scanner;
 import java.util.function.Function;
+import java.util.NoSuchElementException;
 
 import org.knightlang.Knight;
 import org.knightlang.exception.RunException;
@@ -49,6 +50,10 @@ public final class Func extends NonIdempotent {
 		FUNCTIONS.put(func.name, func);
 	}
 
+	public static void register(char name, int arity, Function<Value[], Value> func) {
+		FUNCTIONS.put(name, new FuncInner(name, arity, func));
+	}
+
 	public static class FuncInner {
 		private char name;
 		private int arity;
@@ -77,14 +82,16 @@ public final class Func extends NonIdempotent {
 	private static final Scanner PROMPT = new Scanner(System.in);
 
 	static {
+		PROMPT.useDelimiter("\n");
+
 		// arity zero
 		register(new FuncInner('P', 0, (Value[] args) -> new Text(PROMPT.nextLine())));
 		register(new FuncInner('R', 0, (Value[] args) -> new Number(Math.abs(RANDOM.nextLong()))));
 
 		// arity one
 		register(new FuncInner('E', 1, (Value[] args) -> Knight.run(args[0].toString())));
-		register(new FuncInner('B', 1, (Value[] args) -> args[0]));
-		register(new FuncInner('C', 1, (Value[] args) -> args[0].run().run()));
+		register('B', 1, (Value[] args) -> args[0]);
+		register('C', 1, (Value[] args) -> args[0].run().run());
 
 		register(new FuncInner('`', 1, (Value[] args) -> {
 			Runtime rt = Runtime.getRuntime();
@@ -113,10 +120,10 @@ public final class Func extends NonIdempotent {
 			return new Text(result);
 		}));
 
-		register(new FuncInner('Q', 1, (Value[] args) -> {
+		register('Q', 1, (Value[] args) -> {
 			System.exit((int) args[0].toLong());
 			return null; // just to appease the type checker
-		}));
+		});
 
 		register(new FuncInner('!', 1, (Value[] args) -> new Bool(!args[0].toBoolean())));
 		register(new FuncInner('L', 1, (Value[] args) -> new Number(args[0].toString().length())));
@@ -124,7 +131,6 @@ public final class Func extends NonIdempotent {
 		register(new FuncInner('D', 1, (Value[] args) -> {
 			Value arg = args[0].run();
 			arg.dump();
-			System.out.println(); // for trailing newline.
 			return arg;
 		}));
 

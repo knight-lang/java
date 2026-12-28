@@ -30,22 +30,22 @@ public final class Number extends Idempotent {
 	}
 
 	@Override
-	public Value add(Value rhs) {
+	public Number add(Value rhs) {
 		return new Number(number + rhs.toLong());
 	}
 
 	@Override
-	public Value subtract(Value rhs) {
+	public Number subtract(Value rhs) {
 		return new Number(number - rhs.toLong());
 	}
 
 	@Override
-	public Value multiply(Value rhs) {
+	public Number multiply(Value rhs) {
 		return new Number(number * rhs.toLong());
 	}
 
 	@Override
-	public Value divide(Value rhs) {
+	public Number divide(Value rhs) {
 		long rnum = rhs.toLong();
 
 		if (rnum == 0) {
@@ -56,7 +56,7 @@ public final class Number extends Idempotent {
 	}
 
 	@Override
-	public Value modulo(Value rhs) {
+	public Number modulo(Value rhs) {
 		long rnum = rhs.toLong();
 
 		if (rnum == 0) {

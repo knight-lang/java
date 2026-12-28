@@ -1,3 +1,4 @@
 #!/bin/sh
 
-mvn verify -q && java -Xss515m -jar "$(dirname "$0")"/target/knightlang-3.2.0.jar "$@"
+mvn verify -q || exit
+exec java -Xss515m -jar "$(dirname "$0")"/target/knightlang-3.2.0.jar "$@"
