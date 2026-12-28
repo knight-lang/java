@@ -54,6 +54,10 @@ public final class Text extends Literal<String> implements Addable, Multipliable
 			beginIndex++;
 		}
 
+		if (beginIndex >= data.length()){
+			return 0;
+		}
+
 		// End index starts at the beginning index, then we work onward from there
 		int endIndex = beginIndex;
 

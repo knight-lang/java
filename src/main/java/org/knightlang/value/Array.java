@@ -134,7 +134,33 @@ public final class Array
 	}
 
 	@Override
+	public Array set(int start, int length, Value replacement) {
+		List<Value> list = new ArrayList<Value>();
+		list.addAll(data.subList(0, start));
+		for (Value v : replacement)
+			list.add(v);
+		list.addAll(data.subList(start + length, data.size()));
+		return new Array(list);
+	}
+
+	@Override
 	public Value head() {
 		return data.get(0);
+	}
+
+	@Override
+	public int compareTo(Value rhs) throws RunException {
+		List<Value> list = new ArrayList<Value>();
+		for (Value v : rhs)
+			list.add(v);
+
+		int maxIndex = length() < list.size() ? length() : list.size();
+		for (int i = 0; i < maxIndex; i++) {
+			int cmp = data.get(i).compareTo(list.get(i));
+			if (cmp != 0)
+				return cmp;
+		}
+
+		return length() - list.size();
 	}
 }

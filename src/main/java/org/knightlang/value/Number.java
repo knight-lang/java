@@ -136,6 +136,6 @@ public final class Number extends Literal<Long> implements
 
 	@Override
 	public boolean equals(Object rhs) {
-		return rhs instanceof Number && ((Number) rhs).data == data;
+		return rhs instanceof Number && data.equals(((Number) rhs).data);
 	}
 }
