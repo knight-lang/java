@@ -1,0 +1,196 @@
+package org.knightlang.function;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Random;
+import java.util.Scanner;
+import java.util.NoSuchElementException;
+
+import org.knightlang.Knight;
+import org.knightlang.value.Value;
+import org.knightlang.value.Text;
+import org.knightlang.value.Bool;
+import org.knightlang.value.Null;
+import org.knightlang.value.Number;
+import org.knightlang.value.Variable;
+import org.knightlang.exception.RunException;
+
+public class KnFunction {
+	private static final Map<Character, KnFunction> FUNCTIONS = new HashMap<>();
+
+	private char name;
+	private int arity;
+	private java.util.function.Function<Value[], Value> func;
+
+	public KnFunction(char name, int arity, java.util.function.Function<Value[], Value> func) {
+		this.name = name;
+		this.arity = arity;
+		this.func = func;
+	}
+
+	public int getArity() {
+		return arity;
+	}
+
+	public java.util.function.Function<Value[], Value> getFunc() {
+		return func;
+	}
+
+	public char getName() {
+		return name;
+	}
+
+	public static KnFunction fetch(char name) {
+		return FUNCTIONS.get(name);
+	}
+
+	public static void register(KnFunction func) {
+		FUNCTIONS.put(func.name, func);
+	}
+
+	public static void register(char name, int arity, java.util.function.Function<Value[], Value> func) {
+		FUNCTIONS.put(name, new KnFunction(name, arity, func));
+	}
+
+	private static final Random RANDOM = new Random();
+	private static final Scanner PROMPT = new Scanner(System.in);
+
+	static {
+		PROMPT.useDelimiter("\n");
+
+		// arity zero
+		register(new KnFunction('P', 0, (Value[] args) -> new Text(PROMPT.nextLine())));
+		register(new KnFunction('R', 0, (Value[] args) -> new Number(Math.abs(RANDOM.nextLong()))));
+
+		// arity one
+		register(new KnFunction('E', 1, (Value[] args) -> Knight.run(args[0].toString())));
+		register('B', 1, (Value[] args) -> args[0]);
+		register('C', 1, (Value[] args) -> args[0].run().run());
+
+		register(new KnFunction('`', 1, (Value[] args) -> {
+			Runtime rt = Runtime.getRuntime();
+			String[] commands = {"/bin/sh", "-c", args[0].toString()};
+			Process proc;
+
+			try {
+				proc = rt.exec(commands);
+			} catch (IOException err) {
+				throw new RunException("Cannot run command: " + err);
+			}
+
+			InputStream stdout = proc.getInputStream();
+
+			String result = "";
+			byte[] buf = new byte[2048];
+			int read;
+
+			try {
+				while ((read = stdout.read(buf)) != -1)
+					result += new String(buf, 0, read);
+			} catch (IOException err) {
+				throw new RunException("Cannot read stdout: " + err);
+			}
+
+			return new Text(result);
+		}));
+
+		register('Q', 1, (Value[] args) -> {
+			System.exit((int) args[0].toLong());
+			return null; // just to appease the type checker
+		});
+
+		register(new KnFunction('!', 1, (Value[] args) -> new Bool(!args[0].toBoolean())));
+		register(new KnFunction('L', 1, (Value[] args) -> new Number(args[0].toString().length())));
+
+		register(new KnFunction('D', 1, (Value[] args) -> {
+			Value arg = args[0].run();
+			arg.dump();
+			return arg;
+		}));
+
+		register(new KnFunction('O', 1, (Value[] args) -> {
+			String str = args[0].toString();
+
+			if (str.isEmpty()) {
+				System.out.println();
+			} else if (str.charAt(str.length() - 1) == '\\') {
+				System.out.print(str.substring(0, str.length() - 1));
+				System.out.flush();
+			} else {
+				System.out.println(str);
+			}
+
+			return new Null();
+		}));
+
+		register(new KnFunction('+', 2, (Value[] args) -> args[0].add(args[1])));
+		register(new KnFunction('-', 2, (Value[] args) -> args[0].subtract(args[1])));
+		register(new KnFunction('*', 2, (Value[] args) -> args[0].multiply(args[1])));
+		register(new KnFunction('/', 2, (Value[] args) -> args[0].divide(args[1])));
+		register(new KnFunction('%', 2, (Value[] args) -> args[0].modulo(args[1])));
+		register(new KnFunction('^', 2, (Value[] args) -> args[0].exponentiate(args[1])));
+		register(new KnFunction('?', 2, (Value[] args) -> new Bool(args[0].run().equals(args[1].run()))));
+
+		register(new KnFunction('<', 2, (Value[] args) -> new Bool(args[0].compareTo(args[1]) < 0)));
+		register(new KnFunction('>', 2, (Value[] args) -> new Bool(args[0].compareTo(args[1]) > 0)));
+		register(new KnFunction('&', 2, (Value[] args) -> {
+			Value lhs = args[0].run();
+
+			return lhs.toBoolean() ? args[1].run() : lhs;
+		}));
+
+		register(new KnFunction('|', 2, (Value[] args) -> {
+			Value lhs = args[0].run();
+
+			return lhs.toBoolean() ? lhs : args[1].run();
+		}));
+
+		register(new KnFunction(';', 2, (Value[] args) -> {
+			args[0].run();
+			return args[1].run();
+		}));
+
+		register(new KnFunction('=', 2, (Value[] args) -> {
+			Value ret = args[1].run();
+			((Variable) args[0]).assign(ret);
+			return ret;
+		}));
+
+		register(new KnFunction('W', 2, (Value[] args) -> {
+			while (args[0].toBoolean())
+				args[1].run();
+
+			return new Null();
+		}));
+
+		// arity three
+		register(new KnFunction('I', 3, (Value[] args) -> {
+			return args[0].toBoolean() ? args[1].run() : args[2].run();
+		}));
+
+		register(new KnFunction('G', 3, (Value[] args) -> {
+			String str = args[0].toString();
+			int start = (int) args[1].toLong();
+			int length = (int) args[2].toLong();
+
+			if (str.isEmpty()) return new Text("");
+			return new Text(str.substring(start, start + length));
+		}));
+
+		// arity four
+		register(new KnFunction('S', 4, (Value[] args) -> {
+			String str = args[0].toString();
+			int start = (int) args[1].toLong();
+			int length = (int) args[2].toLong();
+			String repl = args[3].toString();
+
+			String prefix = str.substring(0, start);
+			String suffix = start + length > str.length() ? "" : str.substring(start + length);
+
+			return new Text(prefix + repl + suffix);
+
+		}));
+	}
+}

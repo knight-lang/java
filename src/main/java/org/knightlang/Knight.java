@@ -6,7 +6,7 @@ import org.knightlang.value.Null;
 import org.knightlang.value.Bool;
 import org.knightlang.value.Text;
 import org.knightlang.value.Func;
-import org.knightlang.value.Func.FuncInner;
+import org.knightlang.function.KnFunction;
 import org.knightlang.value.Variable;
 
 import java.nio.charset.StandardCharsets;
@@ -97,7 +97,7 @@ public class Knight {
 				return new Text(string);
 
 			default:
-				FuncInner func = Func.fetch(c);
+				KnFunction func = KnFunction.fetch(c);
 
 				if (func == null) {
 					throw new ParseException("Unknown token start '" + c + "'");
