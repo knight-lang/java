@@ -4,8 +4,8 @@ import org.knightlang.exception.KnightException;
 
 public abstract class NonIdempotent implements Value {
 	@Override
-	public long toLong() throws KnightException {
-		return run().toLong();
+	public Number toNumber() throws KnightException {
+		return run().toNumber();
 	}
 
 	@Override

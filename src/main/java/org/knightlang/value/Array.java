@@ -43,8 +43,8 @@ public abstract class Array
 	}
 
 	@Override
-	public long toLong() {
-		return length();
+	public Number toNumber() {
+		return new Number(length());
 	}
 
 	@Override

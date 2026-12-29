@@ -14,7 +14,7 @@ import org.knightlang.value.array.ListArray;
 public final class Number extends Literal<Long>
 	implements Addable, Subtractable, Multipliable, Divisible,
 	           Remainderable, Exponentable, Comparable<Value>
- {
+{
 	public Number(long number) {
 		super(number);
 	}
@@ -25,8 +25,8 @@ public final class Number extends Literal<Long>
 	}
 
 	@Override
-	public long toLong() {
-		return data;
+	public Number toNumber() {
+		return this;
 	}
 
 	@Override
@@ -85,7 +85,7 @@ public final class Number extends Literal<Long>
 
 	@Override
 	public Number divide(Value rhs) {
-		long rnum = rhs.toLong();
+		long rnum = rhs.toNumber().getData();
 
 		if (rnum == 0) {
 			throw new RunException("cannot divide by zero");
@@ -96,7 +96,7 @@ public final class Number extends Literal<Long>
 
 	@Override
 	public Number remainder(Value rhs) {
-		long rnum = rhs.toLong();
+		long rnum = rhs.toNumber().getData();
 
 		if (rnum == 0) {
 			throw new RunException("cannot remainder by zero");
@@ -107,7 +107,7 @@ public final class Number extends Literal<Long>
 
 	@Override
 	public Value exponentiate(Value rhs) {
-		long power = rhs.toLong();
+		long power = rhs.toNumber().getData();
 
 		if (power < 0) {
 			switch ((int) (long) data) {

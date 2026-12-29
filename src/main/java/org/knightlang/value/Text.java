@@ -49,7 +49,11 @@ public final class Text
 	}
 
 	@Override
-	public long toLong() {
+	public Number toNumber() {
+		return new Number(parseLong());
+	}
+
+	public long parseLong() {
 		int beginIndex = 0;
 
 		// Find the first non-whitespace beginIndex.
@@ -118,7 +122,7 @@ public final class Text
 	@Override
 	public Text multiply(Value rhs) {
 		StringBuilder stringBuilder = new StringBuilder();
-		long amnt = rhs.toLong();
+		long amnt = rhs.toNumber().getData();
 
 		if (amnt < 0) {
 			throw new RunException("cannot multiply a string by a negative amount.");

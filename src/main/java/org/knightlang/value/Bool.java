@@ -29,8 +29,8 @@ public final class Bool extends Literal<Boolean> implements Comparable<ToBool> {
 	}
 
 	@Override
-	public long toLong() {
-		return data ? 1 : 0;
+	public Number toNumber() {
+		return new Number(data ? 1 : 0);
 	}
 
 	@Override

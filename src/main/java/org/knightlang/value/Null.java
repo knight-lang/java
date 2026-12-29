@@ -19,8 +19,8 @@ public final class Null extends Literal<Null.Unit> {
 	}
 
 	@Override
-	public long toLong() {
-		return 0;
+	public Number toNumber() {
+		return new Number(0);
 	}
 
 	@Override

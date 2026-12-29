@@ -11,10 +11,10 @@ public interface ToNumber {
 	 **/
 	public Number toNumber();
 
-	// /**
-	//  * Converts {@code this} into a {@code long}, according to the Knight specs.
-	//  **/
-	// public default long toLong() {
-	// 	return toLong().getData();
-	// }
+	/**
+	 * Converts {@code this} into a {@code long}, according to the Knight specs.
+	 **/
+	public default long toLong() {
+		return toNumber().getData();
+	}
 }
