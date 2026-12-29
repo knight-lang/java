@@ -16,6 +16,7 @@ public final class FunctionCall extends NonIdempotent {
 
 	@Override
 	public Value run() throws RunException {
+		// System.out.println("run: " + function);
 		return function.execute(arguments);
 	}
 
