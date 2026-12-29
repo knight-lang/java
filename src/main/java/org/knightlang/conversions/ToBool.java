@@ -12,9 +12,9 @@ public interface ToBool {
 	public Bool toBool();
 
 	/**
-	 * Helper for conversion into {@code boolean}.
+	 * Convenience function to convert directly to a {@code boolean}.
 	 **/
-	public default boolean toBoolean() {
-		return toBool().isTrue();
+	public default boolean isTruthy() {
+		return toBool().isTruthy();
 	}
 }

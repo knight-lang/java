@@ -28,10 +28,6 @@ public final class Bool extends Literal<Boolean> implements Comparable<ToBool> {
 		System.out.print(this);
 	}
 
-	public boolean isTrue () {
-		return data;
-	}
-
 	@Override
 	public long toLong() {
 		return data ? 1 : 0;
@@ -48,8 +44,8 @@ public final class Bool extends Literal<Boolean> implements Comparable<ToBool> {
 	}
 
 	@Override
-	public boolean toBoolean() {
-		return isTrue();
+	public boolean isTruthy() {
+		return data;
 	}
 
 	@Override
@@ -59,7 +55,7 @@ public final class Bool extends Literal<Boolean> implements Comparable<ToBool> {
 
 	@Override
 	public int compareTo(ToBool rhs) {
-		return (data ? 1 : 0) - (rhs.toBoolean() ? 1 : 0);
+		return (data ? 1 : 0) - (rhs.isTruthy() ? 1 : 0);
 	}
 
 	@Override

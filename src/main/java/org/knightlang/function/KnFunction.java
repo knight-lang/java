@@ -136,7 +136,7 @@ public class KnFunction implements Function {
 			return null; // just to appease the type checker
 		});
 
-		register(new KnFunction('!', 1, (Value[] args) -> Bool.of(!args[0].toBoolean())));
+		register(new KnFunction('!', 1, (Value[] args) -> Bool.of(!args[0].isTruthy())));
 		register1('L', (arg) -> new Number(arg.toArray().length()));
 
 		register(new KnFunction('D', 1, (Value[] args) -> {
@@ -212,13 +212,13 @@ public class KnFunction implements Function {
 		register(new KnFunction('&', 2, (Value[] args) -> {
 			Value lhs = args[0].run();
 
-			return lhs.toBoolean() ? args[1].run() : lhs;
+			return lhs.isTruthy() ? args[1].run() : lhs;
 		}));
 
 		register(new KnFunction('|', 2, (Value[] args) -> {
 			Value lhs = args[0].run();
 
-			return lhs.toBoolean() ? lhs : args[1].run();
+			return lhs.isTruthy() ? lhs : args[1].run();
 		}));
 
 		register(new KnFunction(';', 2, (Value[] args) -> {
@@ -233,7 +233,7 @@ public class KnFunction implements Function {
 		}));
 
 		register(new KnFunction('W', 2, (Value[] args) -> {
-			while (args[0].toBoolean())
+			while (args[0].isTruthy())
 				args[1].run();
 
 			return Null.INSTANCE;
@@ -241,7 +241,7 @@ public class KnFunction implements Function {
 
 		// arity three
 		register(new KnFunction('I', 3, (Value[] args) -> {
-			return args[0].toBoolean() ? args[1].run() : args[2].run();
+			return args[0].isTruthy() ? args[1].run() : args[2].run();
 		}));
 
 		register(new KnFunction('G', 3, (Value[] args) -> {
