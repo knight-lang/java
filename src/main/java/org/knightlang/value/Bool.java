@@ -8,16 +8,27 @@ import org.knightlang.conversions.ToBool;
  * The {@code Bool} class represents the {@code TRUE} and {@code FALSE} values within Knight.
  **/
 public final class Bool extends Literal<Boolean> implements Comparable<ToBool> {
+	public static final Bool TRUE = new Bool(true);
+	public static final Bool FALSE = new Bool(false);
+
 	/**
 	 * Creates a new {@code Bool} from the given boolean.
 	 **/
-	public Bool(boolean bool) {
+	public static Bool of(boolean bool) {
+		return bool ? TRUE : FALSE;
+	}
+
+	private Bool(boolean bool) {
 		super(bool);
 	}
 
 	@Override
 	public void dump() {
 		System.out.print(this);
+	}
+
+	public boolean isTrue () {
+		return data;
 	}
 
 	@Override
@@ -31,8 +42,13 @@ public final class Bool extends Literal<Boolean> implements Comparable<ToBool> {
 	}
 
 	@Override
+	public Bool toBool() {
+		return this;
+	}
+
+	@Override
 	public boolean toBoolean() {
-		return data;
+		return isTrue();
 	}
 
 	@Override

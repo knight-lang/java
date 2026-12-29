@@ -76,7 +76,7 @@ public class Knight {
 			case 'T':
 			case 'F':
 			case 'N':
-				Value ret = c == 'N' ? new Null() : new Bool(c == 'T');
+				Value ret = c == 'N' ? Null.INSTANCE : Bool.of(c == 'T');
 
 				while (stream.hasNext()) {
 					if (!Character.isUpperCase(c = stream.next()) && c != '_') {

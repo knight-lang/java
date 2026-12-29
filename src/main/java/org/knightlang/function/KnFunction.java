@@ -115,7 +115,7 @@ public class KnFunction implements Function {
 			return null; // just to appease the type checker
 		});
 
-		register(new KnFunction('!', 1, (Value[] args) -> new Bool(!args[0].toBoolean())));
+		register(new KnFunction('!', 1, (Value[] args) -> Bool.of(!args[0].toBoolean())));
 		register1('L', (arg) -> {
 			int num = 0;
 			for (Value _ : arg.run())
@@ -156,7 +156,7 @@ public class KnFunction implements Function {
 				System.out.println(str);
 			}
 
-			return new Null();
+			return Null.INSTANCE;
 		}));
 
 		register1('+', (lhs, rhs) -> {
@@ -189,10 +189,10 @@ public class KnFunction implements Function {
 			return ((Exponentable) lhsRan).exponentiate(rhs.run());
 		});
 
-		register(new KnFunction('?', 2, (Value[] args) -> new Bool(args[0].run().equals(args[1].run()))));
+		register(new KnFunction('?', 2, (Value[] args) -> Bool.of(args[0].run().equals(args[1].run()))));
 
-		register1('<', (lhs, rhs) -> new Bool(((Comparable<Value>) lhs.run()).compareTo(rhs.run()) < 0));
-		register1('>', (lhs, rhs) -> new Bool(((Comparable<Value>) lhs.run()).compareTo(rhs.run()) > 0));
+		register1('<', (lhs, rhs) -> Bool.of(((Comparable<Value>) lhs.run()).compareTo(rhs.run()) < 0));
+		register1('>', (lhs, rhs) -> Bool.of(((Comparable<Value>) lhs.run()).compareTo(rhs.run()) > 0));
 		register(new KnFunction('&', 2, (Value[] args) -> {
 			Value lhs = args[0].run();
 
@@ -220,7 +220,7 @@ public class KnFunction implements Function {
 			while (args[0].toBoolean())
 				args[1].run();
 
-			return new Null();
+			return Null.INSTANCE;
 		}));
 
 		// arity three

@@ -9,15 +9,12 @@ public interface ToBool {
 	/**
 	 * Converts {@code this} into a {@code Bool}, according to the Knight specs.
 	 **/
-	// public Bool toBool();
+	public Bool toBool();
 
-
-	public boolean toBoolean();
-
-	// /**
-	//  * Converts {@code this} into a {@code boolean}, according to the Knight specs.
-	//  **/
-	// public default boolean toBoolean() {
-	// 	return toBool().getData();
-	// }
+	/**
+	 * Helper for conversion into {@code boolean}.
+	 **/
+	public default boolean toBoolean() {
+		return toBool().isTrue();
+	}
 }

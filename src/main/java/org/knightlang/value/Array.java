@@ -77,8 +77,8 @@ public final class Array
 	}
 
 	@Override
-	public boolean toBoolean() {
-		return length() != 0;
+	public Bool toBool() {
+		return Bool.of(length() != 0);
 	}
 
 	@Override

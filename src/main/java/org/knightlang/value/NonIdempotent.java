@@ -14,8 +14,8 @@ public abstract class NonIdempotent implements Value {
 	}
 
 	@Override
-	public boolean toBoolean() throws KnightException {
-		return run().toBoolean();
+	public Bool toBool() throws KnightException {
+		return run().toBool();
 	}
 
 	@Override

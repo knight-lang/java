@@ -8,7 +8,9 @@ public final class Null extends Literal<Null.Unit> {
 		private static Unit INSTANCE = new Unit();
 	}
 
-	public Null() {
+	public static Null INSTANCE = new Null();
+
+	private Null() {
 		super(Unit.INSTANCE);
 	}
 
@@ -28,8 +30,8 @@ public final class Null extends Literal<Null.Unit> {
 	}
 
 	@Override
-	public boolean toBoolean() {
-		return false;
+	public Bool toBool() {
+		return Bool.FALSE;
 	}
 
 	@Override

@@ -86,8 +86,8 @@ public final class Text
 	}
 
 	@Override
-	public boolean toBoolean() {
-		return !data.isEmpty();
+	public Bool toBool() {
+		return Bool.of(!data.isEmpty());
 	}
 
 	@Override

@@ -34,8 +34,8 @@ public final class Number extends Literal<Long>
 	}
 
 	@Override
-	public boolean toBoolean() {
-		return data != 0;
+	public Bool toBool() {
+		return Bool.of(data != 0);
 	}
 
 	@Override
