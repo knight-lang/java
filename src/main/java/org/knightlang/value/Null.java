@@ -1,7 +1,6 @@
 package org.knightlang.value;
 
-import java.util.Iterator;
-import java.util.Collections;
+import org.knightlang.value.array.EmptyArray;
 
 public final class Null extends Literal<Null.Unit> {
 	public static class Unit {
@@ -35,8 +34,8 @@ public final class Null extends Literal<Null.Unit> {
 	}
 
 	@Override
-	public Iterator<Value> iterator() {
-		return Collections.emptyIterator();
+	public Array toArray() {
+		return EmptyArray.INSTANCE;
 	}
 
 	@Override

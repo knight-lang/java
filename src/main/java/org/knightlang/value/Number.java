@@ -9,6 +9,7 @@ import org.knightlang.functions.Multipliable;
 import org.knightlang.functions.Divisible;
 import org.knightlang.functions.Remainderable;
 import org.knightlang.functions.Exponentable;
+import org.knightlang.value.array.ListArray;
 
 public final class Number extends Literal<Long>
 	implements Addable, Subtractable, Multipliable, Divisible,
@@ -39,9 +40,9 @@ public final class Number extends Literal<Long>
 	}
 
 	@Override
-	public Iterator<Value> iterator() {
+	public Array toArray() {
 		if (data == 0) {
-			return Collections.singletonList((Value) this).iterator();
+			return new ListArray(this);
 		}
 
 		Iterator<Value> iter = new Iterator<Value>() {
@@ -64,7 +65,7 @@ public final class Number extends Literal<Long>
 		iter.forEachRemaining(items::add);
 
 		Collections.reverse(items);
-		return items.iterator();
+		return new ListArray(items);
 	}
 
 	@Override

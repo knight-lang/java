@@ -3,6 +3,7 @@ package org.knightlang.value;
 import java.util.Iterator;
 import java.util.Collections;
 import org.knightlang.conversions.ToBool;
+import org.knightlang.value.array.EmptyArray;
 
 /**
  * The {@code Bool} class represents the {@code TRUE} and {@code FALSE} values within Knight.
@@ -52,8 +53,8 @@ public final class Bool extends Literal<Boolean> implements Comparable<ToBool> {
 	}
 
 	@Override
-	public Iterator<Value> iterator() {
-		return data ? Collections.singletonList((Value) this).iterator() : Collections.emptyIterator();
+	public Array toArray() {
+		return data ? new org.knightlang.value.array.ListArray(this) : EmptyArray.INSTANCE;
 	}
 
 	@Override

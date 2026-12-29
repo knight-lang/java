@@ -19,7 +19,7 @@ import java.util.Iterator;
  **/
 public abstract class Array
 	implements Value, Indexable, Addable, Multipliable, Exponentable,
-	           Comparable<Value> {
+	           Comparable<Value>, Iterable<Value> {
 	@Override
 	public Value run() {
 		return this;
@@ -77,6 +77,11 @@ public abstract class Array
 	}
 
 	@Override
+	public Array toArray() {
+		return this;
+	}
+
+	@Override
 	public abstract Iterator<Value> iterator();
 
 	@Override
@@ -102,7 +107,7 @@ public abstract class Array
 	public Array add(Value rhs) {
 		List<Value> list = new ArrayList<Value>();
 		for (Value v : this) list.add(v);
-		for (Value v : rhs) list.add(v);
+		for (Value v : rhs.toArray()) list.add(v);
 		return new ListArray(list);
 	}
 
@@ -152,7 +157,7 @@ public abstract class Array
 			list.add(iter.next());
 		}
 
-		for (Value v : replacement) {
+		for (Value v : replacement.toArray()) {
 			list.add(v);
 		}
 
@@ -173,7 +178,7 @@ public abstract class Array
 	@Override
 	public int compareTo(Value rhs) throws RunException {
 		Iterator<Value> lhsIter = iterator();
-		Iterator<Value> rhsIter = rhs.iterator();
+		Iterator<Value> rhsIter = rhs.toArray().iterator();
 
 		while (lhsIter.hasNext() && rhsIter.hasNext()) {
 			int cmp = ((Comparable<Value>) lhsIter.next()).compareTo(rhsIter.next());

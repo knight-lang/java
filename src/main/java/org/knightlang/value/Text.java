@@ -96,10 +96,8 @@ public final class Text
 	}
 
 	@Override
-	public Iterator<Value> iterator() {
-		return data.codePoints()
-			.<Value>mapToObj(c -> new Text(c))
-			.iterator();
+	public Array toArray() {
+		return new org.knightlang.value.array.TextArray(data);
 	}
 
 	@Override

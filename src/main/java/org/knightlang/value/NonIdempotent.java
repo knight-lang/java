@@ -19,8 +19,8 @@ public abstract class NonIdempotent implements Value {
 	}
 
 	@Override
-	public Iterator<Value> iterator() {
-		return run().iterator();
+	public Array toArray() throws KnightException {
+		return run().toArray();
 	}
 
 	@Override
