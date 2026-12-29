@@ -85,8 +85,8 @@ public final class Text
 	}
 
 	@Override
-	public String toString() {
-		return data;
+	public Text toText() {
+		return new Text(data);
 	}
 
 	@Override
@@ -111,12 +111,12 @@ public final class Text
 
 	@Override
 	public int compareTo(Value rhs) {
-		return data.compareTo(rhs.toString());
+		return data.compareTo(rhs.castToString());
 	}
 
 	@Override
 	public Text add(Value rhs) {
-		return new Text(data + rhs);
+		return new Text(data + rhs.castToString());
 	}
 
 	@Override
@@ -129,7 +129,7 @@ public final class Text
 		}
 
 		while (amnt-- != 0) {
-			stringBuilder.append(this);
+			stringBuilder.append(data);
 		}
 
 		return new Text(stringBuilder.toString());
@@ -149,7 +149,7 @@ public final class Text
 
 	@Override
 	public Text set(int start, int length, Value replacement) {
-		String replacementString = replacement.toString();
+		String replacementString = replacement.castToString();
 
 		String prefix = data.substring(0, start);
 		String suffix = start + length > data.length() ? "" : data.substring(start + length);

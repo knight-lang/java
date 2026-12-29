@@ -30,8 +30,8 @@ public final class Number extends Literal<Long>
 	}
 
 	@Override
-	public String toString() {
-		return "" + data;
+	public Text toText() {
+		return new Text(data + "");
 	}
 
 	@Override
@@ -70,17 +70,17 @@ public final class Number extends Literal<Long>
 
 	@Override
 	public Number add(Value rhs) {
-		return new Number(data + rhs.toLong());
+		return new Number(data + rhs.castToLong());
 	}
 
 	@Override
 	public Number subtract(Value rhs) {
-		return new Number(data - rhs.toLong());
+		return new Number(data - rhs.castToLong());
 	}
 
 	@Override
 	public Number multiply(Value rhs) {
-		return new Number(data * rhs.toLong());
+		return new Number(data * rhs.castToLong());
 	}
 
 	@Override
@@ -133,7 +133,7 @@ public final class Number extends Literal<Long>
 
 	@Override
 	public int compareTo(Value rhs) {
-		return Long.compare(data, rhs.toLong());
+		return Long.compare(data, rhs.castToLong());
 	}
 
 	@Override

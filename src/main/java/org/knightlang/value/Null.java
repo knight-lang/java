@@ -24,8 +24,8 @@ public final class Null extends Literal<Null.Unit> {
 	}
 
 	@Override
-	public String toString() {
-		return "";
+	public Text toText() {
+		return new Text("");
 	}
 
 	@Override

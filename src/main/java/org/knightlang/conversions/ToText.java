@@ -11,10 +11,10 @@ public interface ToText {
 	 **/
 	public Text toText();
 
-	// /**
-	//  * Converts {@code this} into a {@code String}, according to the Knight specs.
-	//  **/
-	// public default String toString() {
-	// 	return toString().getData();
-	// }
+	/**
+	 * Converts {@code this} into a {@code String}, according to the Knight specs.
+	 **/
+	public default String castToString() {
+		return toText().getData();
+	}
 }

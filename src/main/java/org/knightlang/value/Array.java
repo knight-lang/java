@@ -51,8 +51,8 @@ public abstract class Array
 	public abstract int length();
 
 	@Override
-	public String toString() {
-		return join("\n");
+	public Text toText() {
+		return new Text(join("\n"));
 	}
 
 	public String join(String separator) {
@@ -64,7 +64,7 @@ public abstract class Array
 				stringBuilder.append(separator);
 			}
 
-			stringBuilder.append(element);
+			stringBuilder.append(element.castToString());
 			isFirst = false;
 		}
 
@@ -113,7 +113,7 @@ public abstract class Array
 
 	@Override
 	public Array multiply(Value rhs) {
-		int amount = (int) rhs.toLong();
+		int amount = (int) rhs.castToLong();
 
 		if (amount < 0) {
 			throw new RunException("cannot multiply a list by a negative amount.");
@@ -130,7 +130,7 @@ public abstract class Array
 
 	@Override
 	public Text exponentiate(Value rhs) {
-		String sep = rhs.toString();
+		String sep = rhs.castToString();
 
 		return new Text(join(sep));
 	}

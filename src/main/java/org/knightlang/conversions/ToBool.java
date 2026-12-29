@@ -14,7 +14,7 @@ public interface ToBool {
 	/**
 	 * Convenience function to convert directly to a {@code boolean}.
 	 **/
-	public default boolean isTruthy() {
-		return toBool().isTruthy();
+	public default boolean castToBoolean() {
+		return toBool().castToBoolean();
 	}
 }

@@ -100,13 +100,13 @@ public class KnFunction implements Function {
 		register(new KnFunction('R', 0, (Value[] args) -> new Number(Math.abs(RANDOM.nextLong()))));
 
 		// arity one
-		register(new KnFunction('E', 1, (Value[] args) -> Knight.run(args[0].toString())));
+		register(new KnFunction('E', 1, (Value[] args) -> Knight.run(args[0].castToString())));
 		register1('B', (block) -> block);
 		register1('C', (block) -> block.run().run());
 
 		register(new KnFunction('`', 1, (Value[] args) -> {
 			Runtime rt = Runtime.getRuntime();
-			String[] commands = {"/bin/sh", "-c", args[0].toString()};
+			String[] commands = {"/bin/sh", "-c", args[0].castToString()};
 			Process proc;
 
 			try {
@@ -132,11 +132,11 @@ public class KnFunction implements Function {
 		}));
 
 		register('Q', 1, (Value[] args) -> {
-			System.exit((int) args[0].toLong());
+			System.exit((int) args[0].castToLong());
 			return null; // just to appease the type checker
 		});
 
-		register(new KnFunction('!', 1, (Value[] args) -> Bool.of(!args[0].isTruthy())));
+		register(new KnFunction('!', 1, (Value[] args) -> Bool.of(!args[0].castToBoolean())));
 		register1('L', (arg) -> new Number(arg.toArray().length()));
 
 		register(new KnFunction('D', 1, (Value[] args) -> {
@@ -149,19 +149,19 @@ public class KnFunction implements Function {
 		register1(']', value -> ((Indexable) value.run()).tail());
 
 		register1(',', value -> new ListArray(value.run()));
-		register1('~', value -> new Number(-value.toLong()));
+		register1('~', value -> new Number(-value.castToLong()));
 		register1('A', value -> {
 			Value ran = value.run();
 
 			if (ran instanceof Text) {
-				return new Number(ran.toString().codePointAt(0));
+				return new Number(((Text)ran).getData().codePointAt(0));
 			} else {
-				return new Text((int) ran.toLong());
+				return new Text((int) ran.castToLong());
 			}
 		});
 
 		register(new KnFunction('O', 1, (Value[] args) -> {
-			String str = args[0].toString();
+			String str = args[0].castToString();
 
 			if (str.isEmpty()) {
 				System.out.println();
@@ -212,13 +212,13 @@ public class KnFunction implements Function {
 		register(new KnFunction('&', 2, (Value[] args) -> {
 			Value lhs = args[0].run();
 
-			return lhs.isTruthy() ? args[1].run() : lhs;
+			return lhs.castToBoolean() ? args[1].run() : lhs;
 		}));
 
 		register(new KnFunction('|', 2, (Value[] args) -> {
 			Value lhs = args[0].run();
 
-			return lhs.isTruthy() ? lhs : args[1].run();
+			return lhs.castToBoolean() ? lhs : args[1].run();
 		}));
 
 		register(new KnFunction(';', 2, (Value[] args) -> {
@@ -233,7 +233,7 @@ public class KnFunction implements Function {
 		}));
 
 		register(new KnFunction('W', 2, (Value[] args) -> {
-			while (args[0].isTruthy())
+			while (args[0].castToBoolean())
 				args[1].run();
 
 			return Null.INSTANCE;
@@ -241,21 +241,21 @@ public class KnFunction implements Function {
 
 		// arity three
 		register(new KnFunction('I', 3, (Value[] args) -> {
-			return args[0].isTruthy() ? args[1].run() : args[2].run();
+			return args[0].castToBoolean() ? args[1].run() : args[2].run();
 		}));
 
 		register(new KnFunction('G', 3, (Value[] args) -> {
 			return ((Indexable) args[0].run()).get(
-				(int) args[1].toLong(),
-				(int) args[2].toLong()
+				(int) args[1].castToLong(),
+				(int) args[2].castToLong()
 			);
 		}));
 
 		// arity four
 		register(new KnFunction('S', 4, (Value[] args) -> {
 			return ((Indexable) args[0].run()).set(
-				(int) args[1].toLong(),
-				(int) args[2].toLong(),
+				(int) args[1].castToLong(),
+				(int) args[2].castToLong(),
 				args[3].run()
 			);
 		}));

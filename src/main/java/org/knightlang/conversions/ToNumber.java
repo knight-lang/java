@@ -14,7 +14,7 @@ public interface ToNumber {
 	/**
 	 * Converts {@code this} into a {@code long}, according to the Knight specs.
 	 **/
-	public default long toLong() {
+	public default long castToLong() {
 		return toNumber().getData();
 	}
 }

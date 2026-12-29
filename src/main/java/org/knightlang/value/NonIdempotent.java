@@ -9,8 +9,8 @@ public abstract class NonIdempotent implements Value {
 	}
 
 	@Override
-	public String toString() throws KnightException {
-		return run().toString();
+	public Text toText() throws KnightException {
+		return run().toText();
 	}
 
 	@Override
