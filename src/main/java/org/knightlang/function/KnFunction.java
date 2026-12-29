@@ -191,8 +191,8 @@ public class KnFunction implements Function {
 
 		register(new KnFunction('?', 2, (Value[] args) -> new Bool(args[0].run().equals(args[1].run()))));
 
-		register(new KnFunction('<', 2, (Value[] args) -> new Bool(args[0].compareTo(args[1]) < 0)));
-		register(new KnFunction('>', 2, (Value[] args) -> new Bool(args[0].compareTo(args[1]) > 0)));
+		register1('<', (lhs, rhs) -> new Bool(((Comparable<Value>) lhs.run()).compareTo(rhs.run()) < 0));
+		register1('>', (lhs, rhs) -> new Bool(((Comparable<Value>) lhs.run()).compareTo(rhs.run()) > 0));
 		register(new KnFunction('&', 2, (Value[] args) -> {
 			Value lhs = args[0].run();
 

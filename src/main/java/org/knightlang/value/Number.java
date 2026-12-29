@@ -10,8 +10,9 @@ import org.knightlang.functions.Divisible;
 import org.knightlang.functions.Remainderable;
 import org.knightlang.functions.Exponentable;
 
-public final class Number extends Literal<Long> implements
-	Addable, Subtractable, Multipliable, Divisible, Remainderable, Exponentable
+public final class Number extends Literal<Long>
+	implements Addable, Subtractable, Multipliable, Divisible,
+	           Remainderable, Exponentable, Comparable<Value>
  {
 	public Number(long number) {
 		super(number);

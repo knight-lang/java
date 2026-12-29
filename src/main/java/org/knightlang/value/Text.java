@@ -8,7 +8,10 @@ import org.knightlang.functions.Indexable;
 import java.util.Iterator;
 import java.lang.StringBuilder;
 
-public final class Text extends Literal<String> implements Addable, Multipliable, Indexable {
+public final class Text
+	extends Literal<String>
+	implements Addable, Multipliable, Indexable, Comparable<Value>
+{
 	public Text(String text) {
 		super(text);
 	}

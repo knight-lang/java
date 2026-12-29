@@ -24,11 +24,6 @@ public abstract class NonIdempotent implements Value {
 	}
 
 	@Override
-	public int compareTo(Value rhs) {
-		return run().compareTo(rhs.run());
-	}
-
-	@Override
 	public boolean equals(Object rhs) {
 		return rhs instanceof Value && run().equals(((Value) rhs).run());
 	}

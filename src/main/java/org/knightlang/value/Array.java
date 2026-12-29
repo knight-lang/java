@@ -18,7 +18,7 @@ import java.util.Iterator;
  **/
 public final class Array
 	extends Literal<List<Value>>
-	implements Addable, Multipliable, Exponentable, Indexable
+	implements Addable, Multipliable, Exponentable, Indexable, Comparable<Value>
 {
 	public Array(List<Value> list) {
 		super(list);
@@ -156,7 +156,7 @@ public final class Array
 
 		int maxIndex = length() < list.size() ? length() : list.size();
 		for (int i = 0; i < maxIndex; i++) {
-			int cmp = data.get(i).compareTo(list.get(i));
+			int cmp = ((Comparable<Value>) data.get(i)).compareTo(list.get(i));
 			if (cmp != 0)
 				return cmp;
 		}

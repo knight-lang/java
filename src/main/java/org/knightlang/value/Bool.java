@@ -2,11 +2,12 @@ package org.knightlang.value;
 
 import java.util.Iterator;
 import java.util.Collections;
+import org.knightlang.conversions.ToBool;
 
 /**
  * The {@code Bool} class represents the {@code TRUE} and {@code FALSE} values within Knight.
  **/
-public final class Bool extends Literal<Boolean> {
+public final class Bool extends Literal<Boolean> implements Comparable<ToBool> {
 	/**
 	 * Creates a new {@code Bool} from the given boolean.
 	 **/
@@ -40,7 +41,7 @@ public final class Bool extends Literal<Boolean> {
 	}
 
 	@Override
-	public int compareTo(Value rhs) {
+	public int compareTo(ToBool rhs) {
 		return (data ? 1 : 0) - (rhs.toBoolean() ? 1 : 0);
 	}
 
