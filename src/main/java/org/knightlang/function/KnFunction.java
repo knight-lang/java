@@ -13,7 +13,7 @@ import org.knightlang.value.Value;
 import org.knightlang.value.Text;
 import org.knightlang.value.Bool;
 import org.knightlang.value.Null;
-import org.knightlang.value.Array;
+import org.knightlang.value.array.ListArray;
 import org.knightlang.value.Number;
 import org.knightlang.value.Variable;
 import org.knightlang.exception.RunException;
@@ -56,6 +56,9 @@ public class KnFunction implements Function {
 		FUNCTIONS.put(func.name, func);
 	}
 
+	public static void register1(char name, java.util.function.Supplier<Value> func) {
+		FUNCTIONS.put(name, new KnFunction(name, 0, (args) -> func.get()));
+	}
 	public static void register1(char name, java.util.function.Function<Value, Value> func) {
 		FUNCTIONS.put(name, new KnFunction(name, 1, (args) -> func.apply(args[0])));
 	}
@@ -69,13 +72,31 @@ public class KnFunction implements Function {
 	}
 
 	private static final Random RANDOM = new Random();
-	private static final Scanner PROMPT = new Scanner(System.in);
 
 	static {
-		PROMPT.useDelimiter("\n");
-
 		// arity zero
-		register(new KnFunction('P', 0, (Value[] args) -> new Text(PROMPT.nextLine())));
+		register1('P', () -> {
+			StringBuilder lineBuilder = new StringBuilder();
+			int nextByte;
+
+			try {
+				while ((nextByte = System.in.read()) != -1 && nextByte != '\n') {
+					lineBuilder.append((char) nextByte);
+				}
+			} catch (java.io.IOException exception) {
+				throw new RunException("unable to read from stdin: " + exception);
+			}
+
+			if (nextByte == -1 && lineBuilder.length() == 0) {
+				return Null.INSTANCE;
+			}
+
+			if (lineBuilder.length() != 0 && lineBuilder.charAt(lineBuilder.length() - 1) == '\r') {
+				lineBuilder.deleteCharAt(lineBuilder.length() - 1);
+			}
+
+			return new Text(lineBuilder.toString());
+		});
 		register(new KnFunction('R', 0, (Value[] args) -> new Number(Math.abs(RANDOM.nextLong()))));
 
 		// arity one
@@ -132,7 +153,7 @@ public class KnFunction implements Function {
 		register1('[', value -> ((Indexable) value.run()).head());
 		register1(']', value -> ((Indexable) value.run()).tail());
 
-		register1(',', value -> new Array(value.run()));
+		register1(',', value -> new ListArray(value.run()));
 		register1('~', value -> new Number(-value.toLong()));
 		register1('A', value -> {
 			Value ran = value.run();

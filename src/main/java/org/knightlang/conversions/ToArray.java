@@ -10,11 +10,4 @@ public interface ToArray {
 	 * Converts {@code this} into a {@code Array}, according to the Knight specs.
 	 **/
 	public Array toArray();
-
-	// /**
-	//  * Converts {@code this} into a {@code Array}, according to the Knight specs.
-	//  **/
-	// public default Array toArray() {
-	// 	return toArray().getData();
-	// }
 }

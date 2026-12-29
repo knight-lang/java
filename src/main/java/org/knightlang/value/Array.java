@@ -5,6 +5,7 @@ import org.knightlang.functions.Addable;
 import org.knightlang.functions.Multipliable;
 import org.knightlang.functions.Exponentable;
 import org.knightlang.functions.Indexable;
+import org.knightlang.value.array.ListArray;
 
 import java.lang.Iterable;
 import java.lang.StringBuilder;
@@ -16,16 +17,12 @@ import java.util.Iterator;
 /**
  * The list class in knight is 
  **/
-public final class Array
-	extends Literal<List<Value>>
-	implements Addable, Multipliable, Exponentable, Indexable, Comparable<Value>
-{
-	public Array(List<Value> list) {
-		super(list);
-	}
-
-	public Array(Value... array) {
-		super(Arrays.asList(array));
+public abstract class Array
+	implements Value, Indexable, Addable, Multipliable, Exponentable,
+	           Comparable<Value> {
+	@Override
+	public Value run() {
+		return this;
 	}
 
 	@Override
@@ -51,9 +48,7 @@ public final class Array
 	}
 
 	@Override
-	public int length() {
-		return data.size();
-	}
+	public abstract int length();
 
 	@Override
 	public String toString() {
@@ -82,9 +77,7 @@ public final class Array
 	}
 
 	@Override
-	public Iterator<Value> iterator() {
-		return data.iterator();
-	}
+	public abstract Iterator<Value> iterator();
 
 	@Override
 	public boolean equals(Object rhs) {
@@ -92,16 +85,25 @@ public final class Array
 			return false;
 		}
 
-		return data.equals(((Array) rhs).data);
+		Iterator<Value> lhsIter = iterator();
+		Iterator<Value> rhsIter = ((Array) rhs).iterator();
+
+		while (lhsIter.hasNext() && rhsIter.hasNext()) {
+			if (!lhsIter.next().equals(rhsIter.next())) {
+				return false;
+			}
+		}
+
+		return lhsIter.hasNext() == rhsIter.hasNext();
 	}
 
 
 	@Override
 	public Array add(Value rhs) {
-		List<Value> list = new ArrayList<Value>(data);
-		for (Value v : rhs)
-			list.add(v);
-		return new Array(list);
+		List<Value> list = new ArrayList<Value>();
+		for (Value v : this) list.add(v);
+		for (Value v : rhs) list.add(v);
+		return new ListArray(list);
 	}
 
 	@Override
@@ -112,13 +114,13 @@ public final class Array
 			throw new RunException("cannot multiply a list by a negative amount.");
 		}
 
-		List<Value> list = new ArrayList<Value>(data.size() * amount);
+		List<Value> list = new ArrayList<Value>();
 
 		while (amount-- != 0) {
-			list.addAll(data);
+			for (Value v : this) list.add(v);
 		}
 
-		return new Array(list);
+		return new ListArray(list);
 	}
 
 	@Override
@@ -130,37 +132,56 @@ public final class Array
 
 	@Override
 	public Array get(int start, int length) throws RunException {
-		return new Array(data.subList(start, start + length));
+		Iterator<Value> iter = iterator();
+		while (iter.hasNext() && start-- != 0) {
+			iter.next();
+		}
+		List<Value> list = new ArrayList<Value>(length);
+		while (iter.hasNext() && length-- != 0) {
+			list.add(iter.next());
+		}
+		return new ListArray(list);
 	}
 
 	@Override
 	public Array set(int start, int length, Value replacement) {
 		List<Value> list = new ArrayList<Value>();
-		list.addAll(data.subList(0, start));
-		for (Value v : replacement)
+		Iterator<Value> iter = iterator();
+
+		while (iter.hasNext() && start-- != 0) {
+			list.add(iter.next());
+		}
+
+		for (Value v : replacement) {
 			list.add(v);
-		list.addAll(data.subList(start + length, data.size()));
-		return new Array(list);
+		}
+
+		while (iter.hasNext() && length-- != 0) {
+			iter.next();
+		}
+
+		iter.forEachRemaining(list::add);
+
+		return new ListArray(list);
 	}
 
 	@Override
 	public Value head() {
-		return data.get(0);
+		return iterator().next();
 	}
 
 	@Override
 	public int compareTo(Value rhs) throws RunException {
-		List<Value> list = new ArrayList<Value>();
-		for (Value v : rhs)
-			list.add(v);
+		Iterator<Value> lhsIter = iterator();
+		Iterator<Value> rhsIter = rhs.iterator();
 
-		int maxIndex = length() < list.size() ? length() : list.size();
-		for (int i = 0; i < maxIndex; i++) {
-			int cmp = ((Comparable<Value>) data.get(i)).compareTo(list.get(i));
-			if (cmp != 0)
+		while (lhsIter.hasNext() && rhsIter.hasNext()) {
+			int cmp = ((Comparable<Value>) lhsIter.next()).compareTo(rhsIter.next());
+			if (cmp != 0) {
 				return cmp;
+			}
 		}
 
-		return length() - list.size();
+		return Bool.of(lhsIter.hasNext()).compareTo(Bool.of(rhsIter.hasNext()));
 	}
 }
